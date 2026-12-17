@@ -1,0 +1,236 @@
+:root {
+  --bg: #f3f5fc;
+  --ink: #161b45;
+  --soft: #4a5078;
+  --blue: #2536b8;
+  --on: #fff;
+  --sun: #ff6b57;
+  --card: #fff;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10132b;
+    --ink: #eef0ff;
+    --soft: #b4b9dd;
+    --blue: #3447d1;
+    --card: #1a1e40;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10132b;
+  --ink: #eef0ff;
+  --soft: #b4b9dd;
+  --blue: #3447d1;
+  --card: #1a1e40;
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.6 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  line-height: 1.1;
+}
+.w {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 22px;
+}
+header {
+  padding: 28px 0 72px;
+  border-bottom: 8px solid var(--blue);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 56px;
+  font:
+    700 1.35rem "Space Grotesk",
+    system-ui,
+    sans-serif;
+}
+header .btn {
+  background: var(--blue);
+  color: var(--on);
+}
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  max-width: 14ch;
+  letter-spacing: -0.02em;
+}
+header p {
+  font-size: 1.2rem;
+  max-width: 46ch;
+  margin: 22px 0 30px;
+}
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: #161b45;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 40px;
+}
+a:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--on);
+  font: 700 1.5rem/1 "Space Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top.over-footer {
+  background: var(--on);
+  color: var(--blue);
+}
+.back-to-top:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+section {
+  padding: 64px 0 0;
+}
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  margin-bottom: 28px;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 6px 32px;
+  padding: 26px 0 26px 28px;
+  border-left: 4px solid var(--blue);
+  position: relative;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 32px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+li h3 {
+  font-size: 1.3rem;
+}
+li p {
+  color: var(--soft);
+  max-width: 56ch;
+}
+li strong {
+  color: var(--ink);
+  display: block;
+}
+.packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.packs div {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 24px;
+}
+.packs p {
+  color: var(--soft);
+  margin-top: 10px;
+}
+footer {
+  margin-top: 72px;
+  background: var(--blue);
+  color: var(--on);
+  padding: 56px 0;
+}
+footer p {
+  margin: 0 0 24px;
+  max-width: 50ch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+th,
+td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--soft);
+  vertical-align: top;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  padding-right: 16px;
+}
+th small {
+  display: block;
+  font-weight: 400;
+  color: var(--soft);
+}
+td {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
